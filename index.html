@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Outdoor Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #e8e3d9;
+      --cream-dark: #d9d2c5;
+      --brown: #5a3e28;
+      --brown-light: #7a5c3f;
+      --brown-pale: #c4a882;
+      --text: #3d2b1a;
+      --muted: #7a6a58;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 48px;
+      background: var(--cream);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, backdrop-filter 0.3s;
+    }
+    nav.scrolled { border-color: var(--cream-dark); backdrop-filter: blur(8px); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+
+    /* HERO */
+    .hero {
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      filter: saturate(0.85);
+    }
+
+    /* INTRO SECTION */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 560px;
+    }
+    .intro-image-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .intro-image-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.8);
+      transition: transform 0.6s ease;
+    }
+    .intro-image-wrap:hover img { transform: scale(1.03); }
+
+    .intro-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 72px;
+      background: var(--cream);
+    }
+    .intro-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 400;
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .service-list li {
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      padding-left: 20px;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--brown-pale);
+    }
+
+    .cta-row {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--brown);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--brown-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 13px 32px;
+      background: transparent;
+      color: var(--brown);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 40px;
+      border: 1.5px solid var(--brown);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { background: var(--brown); color: #fff; }
+
+    /* SERVICES PREVIEW */
+    .services-preview {
+      padding: 100px 48px;
+      background: var(--cream-dark);
+    }
+    .services-preview h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--brown);
+      margin-bottom: 64px;
+      text-align: center;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto 64px;
+    }
+    .service-card {
+      background: var(--cream);
+      padding: 40px 32px;
+      transition: background 0.25s;
+    }
+    .service-card:hover { background: #fff; }
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .service-card a {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      border-bottom: 1px solid var(--brown-pale);
+      transition: border-color 0.2s;
+    }
+    .service-card a:hover { border-color: var(--brown); }
+
+    .services-cta { text-align: center; }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.7);
+      padding: 56px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .footer-contact { font-size: 0.88rem; line-height: 1.8; }
+    .footer-contact a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .footer-contact a:hover { color: #fff; }
+    .footer-copy { font-size: 0.78rem; opacity: 0.5; }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .intro { grid-template-columns: 1fr; }
+      .intro-text { padding: 56px 28px; }
+      .services-preview { padding: 72px 24px; }
+      footer { padding: 40px 24px; flex-direction: column; }
+      .hero-img { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">David Outdoor Services</a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img
+    class="hero-img"
+    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80"
+    alt="Beautiful outdoor patio with fire pit and lush landscaping"
+  />
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-image-wrap fade-in">
+    <img
+      src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80"
+      alt="Bamboo garden pathway"
+    />
+  </div>
+  <div class="intro-text fade-in">
+    <h2>Services include:</h2>
+    <ul class="service-list">
+      <li>Pavers</li>
+      <li>Artificial turf</li>
+      <li>Gravel</li>
+      <li>Landscaping</li>
+      <li>Drainage</li>
+      <li>Concrete work</li>
+      <li>Fence installation</li>
+    </ul>
+    <div class="cta-row">
+      <a href="contact.html" class="btn-primary">Free Estimate</a>
+      <a href="services.html" class="btn-outline">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <h2>What We Do</h2>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <h3>Pavers Installation</h3>
+      <p>Patios, walkways, driveways, and pool decks — crafted to last.</p>
+      <a href="services.html#pavers">Learn More</a>
+    </div>
+    <div class="service-card fade-in">
+      <h3>Artificial Turf</h3>
+      <p>Low-maintenance, green all year round. Pet-friendly options available.</p>
+      <a href="services.html#turf">Learn More</a>
+    </div>
+    <div class="service-card fade-in">
+      <h3>Concrete Work</h3>
+      <p>Reliable concrete solutions: sidewalks, patios, and slabs.</p>
+      <a href="services.html#concrete">Learn More</a>
+    </div>
+    <div class="service-card fade-in">
+      <h3>Fence Installation</h3>
+      <p>Privacy, security, and style — wood, metal, and gate options.</p>
+      <a href="services.html#fence">Learn More</a>
+    </div>
+  </div>
+  <div class="services-cta fade-in">
+    <a href="contact.html" class="btn-primary">Get a Free Estimate</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">David Outdoor Services</div>
+  <div class="footer-contact">
+    <div>📞 <a href="tel:7378814332">(737) 881-4332</a></div>
+    <div>David — Owner &amp; Operator</div>
+  </div>
+  <div class="footer-copy">© 2025 David Outdoor Services</div>
+</footer>
+
+<script>
+  // Scroll nav shadow
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+  // Fade in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
