@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hygge Studio — Family Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #ffffff; --off-white: #f8f6f2; --linen: #f0ebe1;
+      --birch: #e2d9cc; --wood: #c9b89a; --bark: #8c7260;
+      --ember: #a0522d; --charcoal: #2c2420; --text: #3a3028; --muted: #8a7e74;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 28px 60px; transition: all 0.4s; }
+    nav.scrolled { padding: 18px 60px; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--linen); }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--charcoal); text-decoration: none; }
+    .nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-book { padding: 11px 28px; background: var(--charcoal); color: var(--white) !important; border-radius: 2px; }
+    .nav-book:hover { background: var(--ember) !important; }
+
+    .hero { height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 120px 72px 80px 60px; background: var(--off-white); }
+    .hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--wood); }
+    .hero-left h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.6rem, 4.5vw, 4rem); font-weight: 400; line-height: 1.12; color: var(--charcoal); margin-bottom: 32px; }
+    .hero-left h1 em { font-style: italic; color: var(--bark); }
+    .hero-left p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 360px; margin-bottom: 52px; }
+    .hero-actions { display: flex; align-items: center; gap: 32px; }
+    .btn-dark { display: inline-block; padding: 14px 36px; background: var(--charcoal); color: var(--white); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: background 0.2s; }
+    .btn-dark:hover { background: var(--ember); }
+    .btn-text { font-size: 0.82rem; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--birch); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .btn-text:hover { color: var(--charcoal); border-color: var(--bark); }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: saturate(0.7) brightness(0.95); transition: transform 10s ease; }
+    .hero-right:hover img { transform: scale(1.03); }
+    .hero-caption { position: absolute; bottom: 40px; right: 40px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); padding: 16px 22px; border-left: 2px solid var(--wood); }
+    .hero-caption strong { display: block; font-size: 0.88rem; font-weight: 500; color: var(--charcoal); margin-bottom: 2px; }
+    .hero-caption p { font-size: 0.75rem; color: var(--muted); }
+
+    .intro-strip { padding: 80px 60px; display: grid; grid-template-columns: 1fr 2px 1fr 2px 1fr; gap: 60px; align-items: center; border-bottom: 1px solid var(--linen); }
+    .divider { width: 1px; height: 60px; background: var(--birch); justify-self: center; }
+    .intro-item { text-align: center; }
+    .intro-item .num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; font-style: italic; color: var(--bark); line-height: 1; margin-bottom: 8px; }
+    .intro-item p { font-size: 0.82rem; color: var(--muted); }
+
+    .sessions { padding: 120px 60px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 72px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--wood); }
+    .section-head h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; color: var(--charcoal); line-height: 1.15; }
+    .section-head h2 em { font-style: italic; }
+    .sessions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--linen); }
+    .session-card { background: var(--white); display: block; text-decoration: none; overflow: hidden; transition: background 0.3s; }
+    .session-card:hover { background: var(--off-white); }
+    .session-img { height: 340px; overflow: hidden; }
+    .session-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.65); transition: transform 0.6s ease, filter 0.6s ease; }
+    .session-card:hover .session-img img { transform: scale(1.05); filter: saturate(0.85); }
+    .session-body { padding: 36px 36px 40px; }
+    .session-num { font-family: 'DM Serif Display', serif; font-size: 0.85rem; font-style: italic; color: var(--wood); margin-bottom: 12px; }
+    .session-body h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; color: var(--charcoal); margin-bottom: 12px; }
+    .session-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+    .session-link { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal); display: inline-flex; align-items: center; gap: 8px; transition: gap 0.2s; }
+    .session-link::after { content: '→'; }
+    .session-card:hover .session-link { gap: 14px; }
+
+    .feature { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+    .feature-img { overflow: hidden; }
+    .feature-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.65); }
+    .feature-text { background: var(--linen); display: flex; flex-direction: column; justify-content: center; padding: 80px 72px; }
+    .feature-text h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; color: var(--charcoal); line-height: 1.15; margin-bottom: 24px; }
+    .feature-text h2 em { font-style: italic; }
+    .feature-text p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; margin-bottom: 16px; max-width: 400px; }
+    .location-list { margin: 28px 0 40px; display: flex; flex-direction: column; gap: 10px; }
+    .location-list li { font-size: 0.85rem; color: var(--text); list-style: none; display: flex; align-items: center; gap: 12px; }
+    .location-list li::before { content: ''; width: 20px; height: 1px; background: var(--wood); flex-shrink: 0; }
+
+    .quote-section { padding: 120px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .quote-text blockquote { font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-style: italic; color: var(--charcoal); line-height: 1.4; margin-bottom: 28px; }
+    .quote-text cite { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+    .quote-img { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 8px; }
+    .q-img { overflow: hidden; }
+    .q-img:first-child { grid-row: 1 / 3; }
+    .q-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6); transition: filter 0.4s; }
+    .q-img:hover img { filter: saturate(0.85); }
+
+    .cta-section { background: var(--charcoal); padding: 120px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .cta-text h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2.2rem, 3.5vw, 3.2rem); color: var(--white); line-height: 1.15; margin-bottom: 20px; }
+    .cta-text h2 em { font-style: italic; color: var(--wood); }
+    .cta-text p { font-size: 0.92rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+    .cta-actions { display: flex; flex-direction: column; gap: 16px; }
+    .btn-light { display: inline-block; padding: 16px 40px; background: var(--white); color: var(--charcoal); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; text-align: center; transition: background 0.2s; }
+    .btn-light:hover { background: var(--linen); }
+    .btn-ghost { display: inline-block; padding: 15px 40px; background: transparent; color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; border: 1px solid rgba(255,255,255,0.15); text-align: center; transition: all 0.2s; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+
+    footer { padding: 72px 60px 40px; border-top: 1px solid var(--linen); }
+    .footer-top { display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 64px; margin-bottom: 64px; padding-bottom: 64px; border-bottom: 1px solid var(--linen); }
+    .footer-brand .logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--charcoal); margin-bottom: 16px; display: block; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; max-width: 260px; }
+    .footer-col h4 { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bark); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--charcoal); }
+    .footer-bottom { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+
+    .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+    .fd1 { transition-delay: 0.1s; } .fd2 { transition-delay: 0.2s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; } nav.scrolled { padding: 16px 24px; }
+      .hero { grid-template-columns: 1fr; height: auto; }
+      .hero-left { padding: 110px 28px 56px; } .hero-right { height: 360px; }
+      .intro-strip { grid-template-columns: 1fr; padding: 56px 28px; gap: 32px; } .divider { display: none; }
+      .sessions { padding: 80px 24px; } .sessions-grid { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .feature { grid-template-columns: 1fr; } .feature-img { height: 360px; } .feature-text { padding: 56px 28px; }
+      .quote-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+      .cta-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+      footer { padding: 56px 24px 32px; } .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Hygge Studio</a>
+  <ul class="nav-links">
+    <li><a href="sessions.html">Sessions</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-book">Book</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Austin, Texas</span>
+    <h1>Quiet moments,<br><em>kept forever.</em></h1>
+    <p>Warm, unhurried family photography. Golden light, real laughter, and photos that feel like home.</p>
+    <div class="hero-actions">
+      <a href="sessions.html" class="btn-dark">View Sessions</a>
+      <a href="gallery.html" class="btn-text">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=1200&q=80" alt="Family at golden hour" />
+    <div class="hero-caption">
+      <strong>Golden Hour Session</strong>
+      <p>Brush Creek, Austin TX</p>
+    </div>
+  </div>
+</section>
+
+<div class="intro-strip">
+  <div class="intro-item fade"><div class="num">3</div><p>Session types to choose from</p></div>
+  <div class="divider"></div>
+  <div class="intro-item fade fd1"><div class="num">2</div><p>Iconic Austin locations</p></div>
+  <div class="divider"></div>
+  <div class="intro-item fade fd2"><div class="num">∞</div><p>Memories worth keeping</p></div>
+</div>
+
+<section class="sessions">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">What We Offer</div>
+      <h2>Choose your<br><em>session type</em></h2>
+    </div>
+    <a href="sessions.html" class="btn-text">All Sessions →</a>
+  </div>
+  <div class="sessions-grid">
+    <a href="sessions.html#golden-hour" class="session-card fade">
+      <div class="session-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Golden hour" /></div>
+      <div class="session-body"><div class="session-num">01</div><h3>Golden Hour</h3><p>Sunset light at Brush Creek and Lakeline Park. Warm, soft, and completely magical.</p><span class="session-link">Learn More</span></div>
+    </a>
+    <a href="sessions.html#milestone" class="session-card fade fd1">
+      <div class="session-img"><img src="https://images.unsplash.com/photo-1491013516836-7db643ee125a?w=700&q=80" alt="Milestone" /></div>
+      <div class="session-body"><div class="session-num">02</div><h3>Milestone Sessions</h3><p>Newborn, birthday, graduation, maternity, wedding — every chapter told beautifully.</p><span class="session-link">Learn More</span></div>
+    </a>
+    <a href="sessions.html#mini" class="session-card fade fd2">
+      <div class="session-img"><img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=700&q=80" alt="Mini session" /></div>
+      <div class="session-body"><div class="session-num">03</div><h3>Mini Sessions</h3><p>Seasonal holiday sessions — Christmas, New Year, and more. Short, sweet, festive.</p><span class="session-link">Learn More</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="feature-img"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=80" alt="Austin location" /></div>
+  <div class="feature-text fade">
+    <div class="eyebrow">Our Locations</div>
+    <h2>Austin's most<br><em>beautiful light</em></h2>
+    <p>We've spent years finding the spots where golden hour looks its best. Every location is chosen for its light, its quiet, and the way it makes families feel at ease.</p>
+    <ul class="location-list">
+      <li>Brush Creek Trail</li>
+      <li>Lakeline Park</li>
+      <li>Additional locations on request</li>
+    </ul>
+    <a href="contact.html" class="btn-dark">Check Availability</a>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="quote-text fade">
+    <blockquote>"The most relaxed session we've ever had. The photos look like us — finally."</blockquote>
+    <cite>The Martinez Family</cite>
+  </div>
+  <div class="quote-img fade fd1">
+    <div class="q-img"><img src="https://images.unsplash.com/photo-1502323703975-b3b0a11a09a4?w=600&q=80" alt="Family" /></div>
+    <div class="q-img"><img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=400&q=80" alt="Outdoor" /></div>
+    <div class="q-img"><img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=400&q=80" alt="Golden hour" /></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-text fade">
+    <h2>Ready to make<br><em>something real?</em></h2>
+    <p>Sessions fill up quickly — especially around the holidays. Reach out early to secure your date.</p>
+  </div>
+  <div class="cta-actions fade fd1">
+    <a href="contact.html" class="btn-light">Book a Session</a>
+    <a href="gallery.html" class="btn-ghost">Browse Gallery</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><span class="logo">Hygge Studio</span><p>Family photography rooted in warmth, simplicity, and the beauty of everyday moments. Based in Austin, Texas.</p></div>
+    <div class="footer-col"><h4>Sessions</h4><ul><li><a href="sessions.html#golden-hour">Golden Hour</a></li><li><a href="sessions.html#milestone">Milestone</a></li><li><a href="sessions.html#mini">Mini Sessions</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div class="footer-col"><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Book a Session</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Hygge Studio · Austin, TX</span><span>Photography that feels like home</span></div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
